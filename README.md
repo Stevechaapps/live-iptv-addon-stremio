@@ -91,6 +91,21 @@ Stremio on **Android**, **Android TV** and **Windows**, plus the desktop app. In
 
 ---
 
+## Your playlist stays yours
+
+The addon has to read your playlist to work, so it is worth saying plainly what that means — and what it does not.
+
+- **Your credentials never leave your install link.** Your playlist URL, Xtream server, username, password and license key are encoded into the addon link itself, which lives on your device and in your Stremio account. There are no accounts, no user database, and nothing to leak.
+- **Nothing credential-shaped is ever written down.** If a playlist cannot be loaded, the error recorded names the server host and path only — never the query string, which is exactly where usernames and passwords live.
+- **No video ever passes through us.** Streams go straight from your provider to your player, so we are never in the path and hold no viewing data.
+- **It only ever connects to the playlist you give it.** The addon cannot be pointed at your router, your NAS, or anything else on your network.
+- **Your license key is stored as a one-way hash, never in full** — and only so a paid install can be told apart from a free one.
+- **No analytics cookies, no advertising pixels, no tracking.**
+
+This is enforced rather than promised: automated tests in the deployed build fail the build if a credential ever reaches a log, so it cannot be quietly dropped later. **[Read the full privacy page →](https://liveiptvaddon.com/privacy)**
+
+---
+
 ## Honest notes
 
 **You bring the playlist.** This is a player, not a channel service. No channels, subscriptions or streams are included — point it at your own M3U / M3U8 playlist or Xtream Codes login. We do not sell, host or supply any channel, and no video ever passes through our servers.
